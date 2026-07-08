@@ -1,3 +1,71 @@
 spring:
   application:
     name: spring-cloud-alibaba-issues-4359
+
+---
+
+spring:
+  config:
+    import: "optional:consul:"
+  cloud:
+    consul:
+      # Consul 地址与端口
+      host: 127.0.0.1
+      port: 8500
+      # 配置中心
+      config:
+        enabled: true
+        # 配置目录前缀（多个仓库前缀）
+        prefixes:
+          - config
+        # 默认上下文（应用名）
+        default-context: application
+        # 配置格式
+        format: yaml
+        # 配置 profile 分隔符
+        profile-separator: ","
+        # 实时刷新（Watch）
+        watch:
+          enabled: true
+          # 等待超时（秒），长轮询
+          wait-time: 55
+          # 刷新延迟（毫秒）
+          delay: 1000
+      # 服务注册与发现
+      discovery:
+        # 注册到 Consul
+        register: true
+        # 心跳检查
+        register-health-check: true
+        # 健康检查路径
+        health-check-path: /actuator/health
+        # 健康检查间隔
+        health-check-interval: 15s
+        # 健康检查超时
+        health-check-timeout: 5s
+        # 健康检查关键失败后自动注销
+        health-check-critical-timeout: 30s
+        # 服务停止时自动注销
+        deregister: true
+        # 注册时使用 IP 地址而非主机名
+        prefer-ip-address: true
+        # 指定注册的 IP
+        ip-address: 127.0.0.1
+        # 指定注册的端口
+        port: ${server.port:8080}
+        # 实例 ID（自动生成）
+        instance-id: ${spring.application.name}:${server.port:8080}
+        # 服务标签
+        tags:
+          - spring-cloud-alibaba
+          - issues-4359
+
+---
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:xuxiaowei.com.cn}
+      database: ${REDIS_DATABASE:0}
