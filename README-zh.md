@@ -32,13 +32,6 @@ Failed to instantiate [org.springframework.cloud.gateway.filter.factory.RequestR
 
 这是 Spring Cloud Gateway / Spring Cloud Commons 层面的设计问题，与配置源（Nacos、Consul 等）无关。
 
-## 建议提交 Issue 的项目
-
-建议向以下项目提交 Issue：
-
-- 首选：https://github.com/spring-cloud/spring-cloud-gateway — 问题直接出在 `RedisRateLimiter` 和 `RequestRateLimiterGatewayFilterFactory`，应为其添加默认无参构造函数
-- 备选：https://github.com/spring-cloud/spring-cloud-commons — `ConfigurationPropertiesRebinder` 可以在遇到无默认构造函数的 Bean 时更优雅地处理
-
 ## 项目结构
 
 ```

@@ -55,17 +55,17 @@ This is a design issue at the Spring Cloud Gateway / Spring Cloud Commons level,
 2. Start this project
 3. Write test config using the script:
 
-```bash
-./consul-config.sh put spring-cloud-alibaba-issues-4359 - 'my:
-  custom:
-    key: hello-from-consul-4359'
-```
+    ```bash
+    ./consul-config.sh put spring-cloud-alibaba-issues-4359 - 'my:
+      custom:
+        key: hello-from-consul-4359'
+    ```
 
 4. Verify the config is loaded:
 
-```bash
-curl http://localhost:8080/custom/key
-```
+    ```bash
+    curl http://localhost:8080/custom/key
+    ```
 
 5. Update the Consul config and observe the logs — you will see the same WARN logs as in the GitHub Issue.
 
