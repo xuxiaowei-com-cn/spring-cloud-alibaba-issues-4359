@@ -1,3 +1,5 @@
+# spring-cloud 升级至 2025.1.3 即可修复该问题
+
 # spring-cloud-alibaba-issues-4359
 
 本项目用于测试 [spring-cloud-alibaba#4359](https://github.com/alibaba/spring-cloud-alibaba/issues/4359)，最终确认**该问题与 spring-cloud-alibaba 无关**。

@@ -1,3 +1,5 @@
+# Upgrading Spring Cloud to 2025.1.3 fixes this issue.
+
 # spring-cloud-alibaba-issues-4359
 
 This project is created to test [spring-cloud-alibaba#4359](https://github.com/alibaba/spring-cloud-alibaba/issues/4359), ultimately confirming that **the issue is NOT related to spring-cloud-alibaba**.
